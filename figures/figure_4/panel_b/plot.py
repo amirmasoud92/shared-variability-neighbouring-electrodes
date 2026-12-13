@@ -16,8 +16,8 @@ mci = S.read_csv(HERE, "mean_ci.csv").set_index(["layout", "trials"])
 layouts = ["compact", "checkerboard", "stride2"]
 names = {"compact": "Compact", "checkerboard": "Checkerboard", "stride2": "Stride 2"}
 
-fig = S.figure_mm(115, 55)
-ax = S.ax_mm(fig, 19, 12, 94, 34)
+fig = S.figure_mm(104, 55)
+ax = S.ax_mm(fig, 20, 17, 82, 33)
 S.refline(ax, 0)
 for i, lay in enumerate(layouts):
     for r in vals[vals.layout == lay].itertuples():
@@ -34,12 +34,13 @@ for i, lay in enumerate(layouts):
 for x, mode, ha in [(-0.44, "real", "right"), (0.44, "shuffled", "left")]:
     m = mci.loc[("compact", mode), "mean_pct"]
     ax.text(x, m, f"{m:+.1f}%".replace("-", "−"), ha=ha, va="center", fontsize=S.FS_TICK, color=S.INK)
+ax.text(-0.93, 1.5, "random", ha="left", va="bottom", fontsize=S.FS_TICK, color=S.INK2)  # zero line
 ax.set_xticks(range(3))
 ax.set_xticklabels([names[lay] for lay in layouts])
 ax.tick_params(axis="x", length=0, pad=3)
 ax.spines["bottom"].set_visible(False)
-ax.set_xlim(-0.85, 2.6)
-ax.set_ylim(-52, 64)
+ax.set_xlim(-0.95, 2.6)
+ax.set_ylim(-52, 70)
 ax.set_yticks([-40, -20, 0, 20, 40, 60])
 S.minus(ax, "y")
 ax.set_ylabel("Electrode-equivalent\n(% change vs random)", linespacing=1.05)
@@ -48,6 +49,6 @@ handles = [Line2D([], [], ls="none", marker="o", ms=S.MS_PT, color=S.GREY, label
            Line2D([], [], ls="none", marker="o", ms=S.MS_PT, mfc="white", mec=S.GREY, mew=0.8, label="Shuffled trials"),
            Line2D([], [], color=S.INK, lw=S.LW_CI, marker="o", ms=S.MS_MEAN, mec=S.INK, label="Mean, 95% t interval")]
 ax.legend(handles=handles, loc="upper left", fontsize=S.FS_TICK, ncol=1, handlelength=1.6, borderaxespad=0.3,
-          labelspacing=0.4)
-S.title(fig, 1, 4.28, "Compact layouts decode like fewer electrodes, shuffled or not")
+          labelspacing=0.35)
+S.title(fig, 1, 4.53, "Compact layouts decode like fewer\nelectrodes, shuffled or not")
 S.save(fig, HERE)

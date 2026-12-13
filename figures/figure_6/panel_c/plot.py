@@ -38,31 +38,35 @@ def bank_map(ax, m):
     S.no_spine(ax)
 
 
-fig = S.figure_mm(160, 64)
-S.reference_key(fig, 88.0, 11.0, stacked=True)
+fig = S.figure_mm(150, 57)
+kc = S.ax_mm(fig, 90, 8, 58, 5)  # open and filled markers, as in panels a and b
+kc.set_xlim(0, 58)
+kc.set_ylim(0, 5)
+kc.axis("off")
+S.key_row(kc, [(2.0, False, "Common average"), (33.0, True, "ZCA whitened")], 2.5)
 
 # ---- left: connector-bank maps
 for k, mk in enumerate(["N", "L"]):
-    ax = S.ax_mm(fig, 3 + k * 31, 21, 28, 28)
+    ax = S.ax_mm(fig, 2 + k * 29, 13.5, 26, 26)
     bank_map(ax, emap[emap.monkey == mk])
     ax.set_title(f"Monkey {mk}", fontsize=S.FS_LAB, color=S.TXT_MONKEY[mk], fontweight="bold", pad=2.5)
     if k == 0:  # scale bar: 5 grid pitches of 0.4 mm
         ax.plot([-0.5, 4.5], [-1.4, -1.4], color=S.INK, lw=0.8, solid_capstyle="butt", clip_on=False)
         ax.text(2.0, -1.9, "2 mm", ha="center", va="top", fontsize=S.FS_TICK, color=S.INK2)
-kx = S.ax_mm(fig, 0, 51, 64, 11)
+kx = S.ax_mm(fig, 0, 43, 64, 12)
 kx.set_xlim(0, 64)
-kx.set_ylim(0, 11)
+kx.set_ylim(0, 12)
 kx.axis("off")
-kx.plot(37.5, 8.0, "o", ms=MS_BANK, color=S.INK, mew=0)
-kx.text(39.6, 8.0, "Interior", fontsize=S.FS_TICK, color=S.INK2, va="center")
-kx.plot(51.0, 8.0, "o", ms=MS_BANK, mfc="white", mec=S.INK, mew=0.6)
-kx.text(53.1, 8.0, "Edge", fontsize=S.FS_TICK, color=S.INK2, va="center")
+kx.plot(35.5, 9.5, "o", ms=MS_BANK, color=S.INK, mew=0)
+kx.text(37.6, 9.5, "Interior", fontsize=S.FS_TICK, color=S.INK2, va="center")
+kx.plot(51.0, 9.5, "o", ms=MS_BANK, mfc="white", mec=S.INK, mew=0.6)
+kx.text(53.1, 9.5, "Edge", fontsize=S.FS_TICK, color=S.INK2, va="center")
 for i, b in enumerate([1, 2, 3]):
-    kx.add_patch(Rectangle((3.3 + i * 20.5, 1.1), 2.8, 2.8, fc=S.BANK_TINT[b], ec=S.RULE, lw=0.4))
-    kx.text(7.4 + i * 20.5, 2.5, f"Bank {b}", fontsize=S.FS_TICK, color=S.INK2, va="center")
+    kx.add_patch(Rectangle((2.3 + i * 20.0, 1.3), 2.8, 2.8, fc=S.BANK_TINT[b], ec=S.RULE, lw=0.4))
+    kx.text(6.4 + i * 20.0, 2.7, f"Bank {b}", fontsize=S.FS_TICK, color=S.INK2, va="center")
 
 # ---- right: local excess by pair set
-c = S.ax_mm(fig, 86, 21.5, 72, 32)
+c = S.ax_mm(fig, 90, 15.5, 58, 31)
 S.refline(c, 0)
 sets = [("all_pairs", "All pairs"), ("same_bank", "Same\nbank"), ("different_banks", "Different\nbanks"),
         ("interior_electrodes", "Interior\nelectrodes")]
@@ -84,10 +88,12 @@ c.spines["bottom"].set_visible(False)
 c.set_xlim(-0.5, len(sets) - 0.5)
 c.set_ylim(0, 0.19)
 c.set_yticks([0, 0.05, 0.1, 0.15])
-c.set_ylabel("Local excess (r),\n10-ms power,\nfull session", linespacing=1.05)
+c.set_ylabel("Local excess (r),\n10-ms power, full session", linespacing=1.05)
 S.outward(c, which=("left",))
-for mk in ["N", "L"]:
-    c.text(3.36, res.loc[(mk, "interior_electrodes", "zca_whitened"), "local_excess_r"], mk, color=S.TXT_MONKEY[mk],
-           fontsize=S.FS_LAB, fontweight="bold", va="center")
-S.title(fig, 1, 4.28, "Present across banks and on interior electrodes")
+# monkey labels beside their interior-electrode pairs: N to the left of its pair, L to the right of its pair
+c.text(2.64, res.loc[("N", "interior_electrodes", "common_average"), "local_excess_r"], "N", color=S.TXT_MONKEY["N"],
+       fontsize=S.FS_LAB, fontweight="bold", va="center", ha="right")
+c.text(3.36, res.loc[("L", "interior_electrodes", "zca_whitened"), "local_excess_r"], "L", color=S.TXT_MONKEY["L"],
+       fontsize=S.FS_LAB, fontweight="bold", va="center")
+S.title(fig, 1, 4.53, "Present across banks and on interior electrodes")
 S.save(fig, HERE)

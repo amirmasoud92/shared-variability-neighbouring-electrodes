@@ -14,8 +14,8 @@ vals = S.read_csv(HERE, "participant_values.csv")
 mci = S.read_csv(HERE, "mean_ci.csv")
 NS = list(mci.n_electrodes)
 
-fig = S.figure_mm(89, 53)
-ax = S.ax_mm(fig, 29, 12, 58, 31.5)
+fig = S.figure_mm(84, 56)
+ax = S.ax_mm(fig, 26, 11.5, 56, 32)
 S.refline(ax, 0)
 for r in mci.itertuples():
     N = r.n_electrodes
@@ -32,5 +32,5 @@ S.minus(ax, "y")
 ax.set_xlabel("Electrodes in the layout (N)")
 ax.set_ylabel("Noise component\n(ln dSNR ratio,\nreal − shuffled)", linespacing=1.05)
 S.outward(ax)
-S.title(fig, 1, 4.28, "Without the fit, the noise component is\nnot distinguishable from zero")
+S.title(fig, 1, 4.53, "Fit-free noise component near zero at every N")
 S.save(fig, HERE)

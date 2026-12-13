@@ -13,15 +13,15 @@ import style as S  # noqa: E402
 
 S.setup()
 d = S.read_csv(HERE, "local_excess.csv").set_index(["feature", "session", "reference"])
-top, h = 23.5, 30
+top, h = 26, 30
 xs = np.arange(len(S.SESSIONS))
 
-fig = S.figure_mm(100, 64)
-S.reference_key(fig, 10.0, 11.5)
+fig = S.figure_mm(104, 68)
+S.reference_key(fig, 3.0, 11.5)
 for k, (feat, name, ylim, yt) in enumerate([("power", "Power", (-0.0, 0.15), [0, 0.05, 0.1, 0.15]),
                                             ("count_4p5sigma", "−4.5σ count", (-0.03, 0.07),
                                              [-0.02, 0, 0.02, 0.04, 0.06])]):
-    ax = S.ax_mm(fig, 21 + k * 39, top, 28, h)
+    ax = S.ax_mm(fig, 22 + k * 37, top, 26, h)
     S.refline(ax, 0)
     for i, s in enumerate(S.SESSIONS):
         col, mk = S.SESSION_STYLE[s]
@@ -39,14 +39,14 @@ for k, (feat, name, ylim, yt) in enumerate([("power", "Power", (-0.0, 0.15), [0,
     ax.set_xticks(xs)
     ax.set_xticklabels(["N", "L", "1", "2", "3"])
     ax.tick_params(axis="x", length=0, pad=2.5)
-    ax.annotate("", xy=(xs[2] - 0.25, -4.3 / h), xytext=(xs[4] + 0.25, -4.3 / h), xycoords=("data", "axes fraction"),
-                textcoords=("data", "axes fraction"), arrowprops=dict(arrowstyle="-", color=S.RULE, lw=0.6))
-    ax.text(xs[3], -4.9 / h, "Indy", transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=S.FS_TICK,
+    ax.annotate("", xy=(xs[2] - 0.25, -5.0 / h), xytext=(xs[4] + 0.25, -5.0 / h), xycoords=("data", "axes fraction"),
+                textcoords=("data", "axes fraction"), arrowprops=dict(arrowstyle="-", color=S.RULE, lw=0.7))
+    ax.text(xs[3], -5.6 / h, "Indy", transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=S.FS_TICK,
             color=S.INK2)
     ax.spines["bottom"].set_visible(False)
     S.outward(ax, which=("left",))
     ax.set_title(name, fontsize=S.FS_LAB, color=S.INK, pad=3)
     if k == 0:
-        ax.set_ylabel("Local excess (r),\n10-ms bins,\nfull session", linespacing=1.05)
-S.title(fig, 1, 4.28, "Power excess survives whitening in all five sessions")
+        ax.set_ylabel("Local excess (r),\n10-ms bins, full session", linespacing=1.05)
+S.title(fig, 1, 4.53, "Power excess survives whitening\nin all five sessions")
 S.save(fig, HERE)

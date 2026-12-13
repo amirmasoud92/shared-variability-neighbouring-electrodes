@@ -14,8 +14,8 @@ sess = S.read_csv(HERE, "session_shares.csv")
 med = S.read_csv(HERE, "participant_medians.csv")  # rows in plotting order (ascending median)
 order = list(med.participant)
 
-fig = S.figure_mm(107, 55)
-ax = S.ax_mm(fig, 17, 11, 86, 36)
+fig = S.figure_mm(94, 53)
+ax = S.ax_mm(fig, 18, 11, 74, 36)
 for i, r in enumerate(med.itertuples()):
     p = r.participant
     s = sess[sess.participant == p]
@@ -36,5 +36,5 @@ ax.set_ylim(0, 1)
 ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
 ax.set_ylabel("Variance share of the\nleading component", linespacing=1.05)
 S.outward(ax, which=("left",))
-S.title(fig, 1, 4.28, "Leading component larger in T11")
+S.title(fig, 1, 4.53, "Leading component larger in T11")
 S.save(fig, HERE)

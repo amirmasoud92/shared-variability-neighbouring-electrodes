@@ -13,8 +13,8 @@ S.setup()
 d = S.read_csv(HERE, "grasp_local_excess.csv").set_index(["monkey", "feature"])
 feats = [("power", "Power"), ("count_3sigma", "−3σ\ncount"), ("count_4p5sigma", "−4.5σ\ncount")]
 
-fig = S.figure_mm(48, 48)
-ax = S.ax_mm(fig, 15, 13, 28, 26)
+fig = S.figure_mm(50, 99)
+ax = S.ax_mm(fig, 18, 17, 28, 70)
 S.refline(ax, 0)
 for k, mk in enumerate(["N", "L"]):
     for i, (f, _) in enumerate(feats):
@@ -28,12 +28,12 @@ ax.tick_params(axis="x", length=0, pad=3)
 ax.spines["bottom"].set_visible(False)
 ax.set_xlim(-0.5, len(feats) - 0.5)
 ax.set_ylim(0, 0.2)
-ax.set_yticks([0, 0.1, 0.2])
-ax.set_ylabel("Local excess (r),\ngrasp trials", linespacing=1.05)
+ax.set_yticks([0, 0.05, 0.1, 0.15, 0.2])
+ax.set_ylabel("Local excess (r), grasp trials")
 S.outward(ax, which=("left",))
-ax.text(2.3, d.loc[("N", "count_4p5sigma"), "local_excess_r"] + 0.022, "N", color=S.TXT_MONKEY["N"], fontsize=S.FS_LAB,
+ax.text(2.3, d.loc[("N", "count_4p5sigma"), "local_excess_r"] + 0.011, "N", color=S.TXT_MONKEY["N"], fontsize=S.FS_LAB,
         fontweight="bold", va="center")
-ax.text(2.3, d.loc[("L", "count_4p5sigma"), "local_excess_r"] - 0.022, "L", color=S.TXT_MONKEY["L"], fontsize=S.FS_LAB,
+ax.text(2.3, d.loc[("L", "count_4p5sigma"), "local_excess_r"] - 0.011, "L", color=S.TXT_MONKEY["L"], fontsize=S.FS_LAB,
         fontweight="bold", va="center")
-S.title(fig, 1, 4.28, "Gradient present in\ngrasp-trial residuals")
+S.title(fig, 1, 4.53, "Gradient present in\ngrasp-trial residuals")
 S.save(fig, HERE)

@@ -15,8 +15,8 @@ vals = S.read_csv(HERE, "participant_values.csv")
 mci = S.read_csv(HERE, "mean_ci.csv").set_index("layout")
 layouts = ["compact", "checkerboard", "stride2"]
 
-fig = S.figure_mm(70, 53)
-ax = S.ax_mm(fig, 19, 12, 46, 31.5)
+fig = S.figure_mm(64, 54)
+ax = S.ax_mm(fig, 19, 11.5, 42, 32)
 S.refline(ax, 0)
 for i, lay in enumerate(layouts):
     v = vals[vals.layout == lay]
@@ -37,5 +37,5 @@ ax.set_yticks([-5, 0, 5, 10])
 S.minus(ax, "y")
 ax.set_ylabel("Noise component\n(real − shuffled, %)", linespacing=1.05)
 S.outward(ax, which=("left",))
-S.title(fig, 1, 4.28, "Noise component by layout")
+S.title(fig, 1, 4.53, "Noise component by layout")
 S.save(fig, HERE)

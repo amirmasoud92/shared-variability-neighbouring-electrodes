@@ -14,10 +14,10 @@ S.setup()
 d = S.read_csv(HERE, "coincidence_index.csv")
 classes = list(dict.fromkeys(d.distance_class_mm))
 xs = np.arange(len(classes))
-top, h = 13, 26
+top, h = 13, 32
 
-fig = S.figure_mm(132, 50)
-ax = S.ax_mm(fig, 19, top, 77, h)
+fig = S.figure_mm(96, 57)
+ax = S.ax_mm(fig, 18, top, 60, h)
 for s in S.SESSIONS:
     col, mk = S.SESSION_STYLE[s]
     y = d[d.session == s].set_index("distance_class_mm").loc[classes, "coincidence_index"].values
@@ -30,12 +30,10 @@ ax.set_xlabel("Inter-electrode distance (mm)")
 S.outward(ax)
 ax.set_ylim(-0.05, 1.05)
 ax.set_yticks([0, 0.5, 1.0])
-ax.set_ylabel("Coincidence index\n(log$_{10}$ observed/expected)", linespacing=1.05)
-# Indy sessions labelled at their line ends
+ax.set_ylabel("Coincidence index\n(log10 observed/\nexpected)", linespacing=1.05)
+# every session labelled at its line end (no separate key)
 last = d[d.distance_class_mm == classes[-1]].set_index("session").coincidence_index
-S.end_labels(ax, [(last[s], s, S.TXT_MONKEY["Indy"]) for s in ["Indy 1", "Indy 2", "Indy 3"]], x_text=4.32, h_mm=h,
-             gap_mm=3.0, leader_x=(4.09, 4.29))
-ax.legend(handles=S.session_legend_handles(), loc="upper left", bbox_to_anchor=S.fig_xy(fig, 112, top),
-          bbox_transform=fig.transFigure, fontsize=S.FS_TICK, handlelength=2.2, borderaxespad=0.0, labelspacing=0.5)
-S.title(fig, 1, 4.28, "Zero-lag coincidences higher at 0.4 mm than far")
+S.end_labels(ax, [(last[s], s, S.TXT_SESSION[s]) for s in S.SESSIONS], x_text=4.32, h_mm=h, gap_mm=3.8,
+             leader_x=(4.09, 4.29))
+S.title(fig, 1, 4.53, "Zero-lag coincidences higher at 0.4 mm than far")
 S.save(fig, HERE)

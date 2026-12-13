@@ -16,8 +16,8 @@ S.setup()
 prof = S.read_csv(HERE, "participant_profiles.csv")
 mean = S.read_csv(HERE, "mean_profile.csv")
 
-fig = S.figure_mm(80, 60)
-ax = S.ax_mm(fig, 20, 10, 58, 38)
+fig = S.figure_mm(76, 64)
+ax = S.ax_mm(fig, 16, 11, 58, 38)
 S.refline(ax, 0)
 for p, g in prof.groupby("participant", sort=False):
     if p != "T11":
@@ -37,12 +37,12 @@ S.minus(ax, "y")
 ax.set_xlabel("Inter-electrode distance (mm)")
 ax.set_ylabel("Residual r minus far-pair r")
 y04 = mean.loc[np.isclose(mean.distance_mm, 0.4), "mean_excess_r"].iloc[0]
-ax.annotate("0.4 mm:\nlocal excess", xy=(0.4, y04), xytext=(0.6, 0.071), fontsize=S.FS_TICK, color=S.INK, ha="left",
+ax.annotate("0.4 mm:\nlocal excess", xy=(0.4, y04), xytext=(0.55, 0.071), fontsize=S.FS_TICK, color=S.INK, ha="left",
             va="center", linespacing=1.1, arrowprops=dict(arrowstyle="-", color=S.INK, lw=0.6, shrinkA=1.0, shrinkB=2.5))
 ax.legend(handles=[Line2D([], [], color=S.GREY, lw=S.LW_IND), Line2D([], [], color=S.T11, lw=S.LW_T11),
                    (Patch(**band_style), Line2D([], [], **mean_style))],
           labels=["T5–T10", "T11", "Mean of 7,\n95% t interval"],
           loc="upper right", fontsize=S.FS_TICK, handlelength=1.8, borderaxespad=0.2)
 S.outward(ax)
-S.title(fig, 1, 4.28, "Excess highest at 0.4 mm; small and negative in T11")
+S.title(fig, 1, 4.53, "Excess highest at 0.4 mm")
 S.save(fig, HERE)
