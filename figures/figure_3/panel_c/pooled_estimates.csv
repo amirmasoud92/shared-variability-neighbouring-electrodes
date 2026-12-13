@@ -1,0 +1,6 @@
+condition,pooled_r,ci95_low,ci95_high
+residual,0.046,0.0238,0.0682
+array_mean_removed,0.0684,0.0338,0.103
+pc1_removed,0.0401,0.0185,0.0617
+pc1_3_removed,0.0286,0.0127,0.0446
+interior_electrodes,0.0354,0.0164,0.0544

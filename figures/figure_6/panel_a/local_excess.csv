@@ -1,0 +1,21 @@
+session,feature,reference,local_excess_r,ci90_low,ci90_high
+N,power,common_average,0.0538,0.0384,0.0592
+N,power,zca_whitened,0.055,0.0394,0.0602
+L,power,common_average,0.0947,0.0896,0.096
+L,power,zca_whitened,0.1332,0.1105,0.1414
+Indy 1,power,common_average,0.0564,0.0508,0.068
+Indy 1,power,zca_whitened,0.0429,0.0409,0.0527
+Indy 2,power,common_average,0.0367,0.0198,0.0766
+Indy 2,power,zca_whitened,0.0677,0.039,0.0704
+Indy 3,power,common_average,0.0664,0.0603,0.085
+Indy 3,power,zca_whitened,0.0373,0.0313,0.0624
+N,count_4p5sigma,common_average,0.0116,0.0111,0.0121
+N,count_4p5sigma,zca_whitened,0.0124,0.0118,0.0132
+L,count_4p5sigma,common_average,0.0573,0.0562,0.0583
+L,count_4p5sigma,zca_whitened,0.0477,0.0465,0.0492
+Indy 1,count_4p5sigma,common_average,0.0076,0.0059,0.0093
+Indy 1,count_4p5sigma,zca_whitened,0.0064,0.0052,0.0073
+Indy 2,count_4p5sigma,common_average,-0.0162,-0.0261,0.0117
+Indy 2,count_4p5sigma,zca_whitened,0.0001,-0.0006,0.008
+Indy 3,count_4p5sigma,common_average,0.0103,0.0089,0.012
+Indy 3,count_4p5sigma,zca_whitened,0.0101,0.0087,0.0109

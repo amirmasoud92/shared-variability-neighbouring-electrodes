@@ -1,0 +1,4 @@
+layout,mean_pct,ci95_low,ci95_high
+compact,-2.7,-4.7,-0.6
+checkerboard,1.2,-1.8,4.3
+stride2,2.1,-2.3,6.4

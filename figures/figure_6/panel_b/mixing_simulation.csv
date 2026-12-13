@@ -1,0 +1,26 @@
+session,condition,local_excess_r
+N,real_common_average,0.0385470523429738
+N,real_whitened,0.0399081137864053
+N,time_shifted_common_average,-5.804780465058309e-05
+N,mixed_common_average,0.0029291849722586
+N,mixed_whitened,0.0005984163802046
+L,real_common_average,0.0891902397785046
+L,real_whitened,0.0997987784943081
+L,time_shifted_common_average,-0.0040017075735061
+L,mixed_common_average,0.0822530398824318
+L,mixed_whitened,0.0028046086982365
+Indy 1,real_common_average,0.0658230355064473
+Indy 1,real_whitened,0.0488120519028448
+Indy 1,time_shifted_common_average,0.0001087524379224
+Indy 1,mixed_common_average,0.012932089585747
+Indy 1,mixed_whitened,0.0008323230196045
+Indy 2,real_common_average,0.0760770011551607
+Indy 2,real_whitened,0.0556818221774343
+Indy 2,time_shifted_common_average,-0.0013358349107325
+Indy 2,mixed_common_average,0.0279651843507073
+Indy 2,mixed_whitened,-0.0002559450842672
+Indy 3,real_common_average,0.0802183648467768
+Indy 3,real_whitened,0.0556668436193618
+Indy 3,time_shifted_common_average,-0.0002484596310893
+Indy 3,mixed_common_average,0.0314089103993659
+Indy 3,mixed_whitened,0.0005608647101517
